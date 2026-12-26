@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجري الرقمي — قوالب وملفات جاهزة</title>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<style>
+  :root{
+    --bg:#0b1220; --card:#111a2e; --card2:#16213a;
+    --accent:#22c55e; --accent2:#16a34a;
+    --text:#e5e7eb; --muted:#94a3b8; --border:#1f2a44;
+    --danger:#ef4444; --warn:#f59e0b;
+  }
+  *{box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',Tahoma,sans-serif;}
+  body{background:var(--bg); color:var(--text); line-height:1.7;}
+  a{text-decoration:none; color:inherit;}
+  button{cursor:pointer; font-family:inherit;}
+
+  /* Header */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(11,18,32,.92); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{
+    max-width:1100px; margin:auto; padding:12px 20px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+  }
+  .logo{font-weight:800; font-size:1.2rem;}
+  .logo span{color:var(--accent);}
+  .nav-right{display:flex; align-items:center; gap:10px;}
+  .btn-login{
+    background:transparent; color:var(--text); border:1px solid var(--border);
+    padding:8px 14px; border-radius:10px; font-size:.9rem;
+  }
+  .btn-login:hover{border-color:var(--accent);}
+  .user-chip{
+    display:flex; align-items:center; gap:8px;
+    background:var(--card); border:1px solid var(--border);
+    padding:6px 12px; border-radius:999px; font-size:.85rem;
+  }
+  .user-chip img{width:26px; height:26px; border-radius:50%;}
+  .badge-admin{background:var(--accent); color:#052e16; font-size:.7rem; padding:2px 6px; border-radius:6px; font-weight:700;}
+
+  /* Hero */
+  .hero{max-width:1100px; margin:auto; padding:50px 20px 20px; text-align:center;}
+  .hero .badge{
+    display:inline-block; background:#052e16; color:var(--accent);
+    border:1px solid var(--accent); padding:4px 12px; border-radius:999px;
+    font-size:.8rem; margin-bottom:14px;
+  }
+  .hero h1{font-size:2.2rem; line-height:1.3; margin-bottom:10px;}
+  .hero h1 span{color:var(--accent);}
+  .hero p{color:var(--muted); max-width:600px; margin:auto; font-size:1.02rem;}
+
+  /* Products */
+  .section-title{max-width:1100px; margin:36px auto 14px; padding:0 20px; font-size:1.35rem;}
+  .grid{
+    max-width:1100px; margin:auto; padding:0 20px 30px;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px;
+  }
+  .card{
+    background:var(--card); border:1px solid var(--border);
+    border-radius:16px; overflow:hidden; display:flex; flex-direction:column;
+    transition:transform .15s, border-color .15s;
+  }
+  .card:hover{transform:translateY(-4px); border-color:var(--accent);}
+  .thumb{
+    height:150px; background:linear-gradient(135deg,#1e3a8a,#065f46);
+    display:flex; align-items:center; justify-content:center;
+    font-size:2.6rem; color:#fff; position:relative;
+  }
+  .thumb img{width:100%; height:100%; object-fit:cover; position:absolute; inset:0;}
+  .card-body{padding:18px; display:flex; flex-direction:column; flex:1;}
+  .card-body h3{font-size:1.08rem; margin-bottom:6px;}
+  .card-body p{color:var(--muted); font-size:.88rem; flex:1;}
+  .price{color:var(--accent); font-weight:800; font-size:1.25rem; margin:12px 0 10px;}
+  .price small{color:var(--muted); font-weight:400; font-size:.78rem;}
+  .btn-buy{
+    display:block; text-align:center; background:var(--accent); color:#052e16;
+    font-weight:700; padding:12px; border-radius:10px; font-size:.92rem; border:none;
+  }
+  .btn-buy:hover{background:var(--accent2); color:#fff;}
+
+  /* Steps */
+  .steps{
+    max-width:1100px; margin:auto; padding:0 20px 30px;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;
+  }
+  .step{background:var(--card2); border:1px solid var(--border); border-radius:14px; padding:20px;}
+  .step .num{
+    display:inline-flex; width:32px; height:32px; align-items:center; justify-content:center;
+    background:var(--accent); color:#052e16; font-weight:800; border-radius:8px; margin-bottom:10px;
+  }
+  .step h4{margin-bottom:6px;}
+  .step p{color:var(--muted); font-size:.88rem;}
+
+  /* Support button */
+  .support-fab{
+    position:fixed; bottom:20px; left:20px; z-index:90;
+    background:var(--accent); color:#052e16; border:none;
+    padding:12px 18px; border-radius:999px; font-weight:700;
+    box-shadow:0 8px 24px rgba(34,197,94,.3);
+  }
+  .support-fab:hover{background:var(--accent2); color:#fff;}
+
+  /* Modals */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:200;
+    display:none; align-items:center; justify-content:center; padding:16px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal{
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    max-width:520px; width:100%; max-height:85vh; overflow-y:auto; padding:24px;
+  }
+  .modal h2{font-size:1.2rem; margin-bottom:12px;}
+  .modal p{color:var(--muted); font-size:.9rem; margin-bottom:12px;}
+  .modal .close{
+    float:left; background:transparent; border:none; color:var(--muted); font-size:1.4rem;
+  }
+  .modal label{display:block; font-size:.85rem; margin:10px 0 4px; color:var(--muted);}
+  .modal input, .modal textarea, .modal select{
+    width:100%; background:var(--bg); border:1px solid var(--border);
+    border-radius:8px; padding:10px; color:var(--text); font-family:inherit; font-size:.9rem;
+  }
+  .modal textarea{min-height:100px; resize:vertical;}
+  .modal .btn-primary{
+    width:100%; background:var(--accent); color:#052e16; font-weight:700;
+    padding:12px; border-radius:10px; border:none; margin-top:14px; font-size:.95rem;
+  }
+  .modal .btn-secondary{
+    width:100%; background:transparent; color:var(--text); border:1px solid var(--border);
+    padding:10px; border-radius:10px; margin-top:8px; font-size:.9rem;
+  }
+  .terms-box{
+    background:var(--bg); border:1px solid var(--border); border-radius:10px;
+    padding:14px; font-size:.82rem; color:var(--muted); max-height:200px; overflow-y:auto;
+    margin:10px 0;
+  }
+  .terms-box h4{color:var(--text); font-size:.9rem; margin:10px 0 4px;}
+  .terms-box h4:first-child{margin-top:0;}
+
+  /* Admin panel */
+  .admin-panel{
+    position:fixed; inset:0; background:var(--bg); z-index:300;
+    display:none; overflow-y:auto; padding:20px;
+  }
+  .admin-panel.open{display:block;}
+  .admin-header{
+    max-width:1000px; margin:auto; display:flex; justify-content:space-between;
+    align-items:center; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid var(--border);
+  }
+  .admin-header h2{font-size:1.3rem;}
+  .admin-tabs{max-width:1000px; margin:auto; display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;}
+  .admin-tab{
+    background:var(--card); border:1px solid var(--border); color:var(--text);
+    padding:8px 16px; border-radius:10px; font-size:.88rem;
+  }
+  .admin-tab.active{background:var(--accent); color:#052e16; border-color:var(--accent); font-weight:700;}
+  .admin-content{max-width:1000px; margin:auto;}
+  .admin-card{
+    background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:16px; margin-bottom:12px;
+  }
+  .admin-card h3{font-size:1rem; margin-bottom:8px;}
+  .admin-card .meta{color:var(--muted); font-size:.82rem;}
+  .admin-actions{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;}
+  .admin-actions button{
+    padding:6px 12px; border-radius:8px; font-size:.8rem; border:1px solid var(--border);
+    background:transparent; color:var(--text);
+  }
+  .admin-actions button.danger{border-color:var(--danger); color:var(--danger);}
+  .admin-actions button.success{border-color:var(--accent); color:var(--accent);}
+  .admin-actions button:disabled{opacity:.4; cursor:not-allowed;}
+  .ticket-status{display:inline-block; padding:2px 8px; border-radius:6px; font-size:.75rem;}
+  .status-open{background:#052e16; color:var(--accent);}
+  .status-closed{background:#1f2a44; color:var(--muted);}
+
+  /* Toast */
+  .toast{
+    position:fixed; bottom:80px; left:50%; transform:translateX(-50%);
+    background:var(--card); border:1px solid var(--accent); color:var(--text);
+    padding:12px 20px; border-radius:12px; font-size:.88rem; z-index:400;
+    display:none; box-shadow:0 8px 24px rgba(0,0,0,.4);
+  }
+  .toast.show{display:block;}
+
+  footer{
+    border-top:1px solid var(--border); text-align:center; padding:26px 20px;
+    color:var(--muted); font-size:.82rem; margin-top:30px;
+  }
+
+  @media (max-width:600px){
+    .hero h1{font-size:1.6rem;}
+    .hero{padding:36px 16px 16px;}
+    .nav{padding:10px 14px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+  <div class="nav">
+    <div class="logo">متجري<span>.</span></div>
+    <div class="nav-right" id="navRight">
+      <!-- يُملأ عبر JS -->
+    </div>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <span class="badge">منتجات رقمية — تحميل فوري</span>
+  <h1>قوالب وملفات جاهزة <span>توفّر وقتك</span></h1>
+  <p>قوالب Canva و Notion وجداول جاهزة للاستخدام المباشر. ادفع، استلم، وابدأ فوراً.</p>
+</section>
+
+<!-- ========== PRODUCTS ========== -->
+<h2 class="section-title">المنتجات</h2>
+<div class="grid" id="productGrid">
+  <!-- تُملأ عبر JS -->
+</div>
+
+<!-- ========== HOW IT WORKS ========== -->
+<h2 class="section-title">كيف تشتري؟</h2>
+<div class="steps">
+  <div class="step">
+    <span class="num">1</span>
+    <h4>سجّل الدخول</h4>
+    <p>اضغط "تسجيل الدخول" أعلى الصفحة، ووافق على الشروط.</p>
+  </div>
+  <div class="step">
+    <span class="num">2</span>
+    <h4>اختر المنتج</h4>
+    <p>اضغط "اطلب عبر واتساب" على المنتج الذي تريده.</p>
+  </div>
+  <div class="step">
+    <span class="num">3</span>
+    <h4>ادفع واستلم</h4>
+    <p>حوّل المبلغ، ونرسل لك رابط التحميل عبر واتساب.</p>
+  </div>
+</div>
+
+<!-- ========== SUPPORT FAB ========== -->
+<button class="support-fab" onclick="openSupportModal()">💬 الدعم</button>
+
+<!-- ========== LOGIN MODAL ========== -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="close" onclick="closeModal('loginModal')">✕</button>
+    <h2>تسجيل الدخول</h2>
+    <p>سجّل الدخول بحساب Google للمتابعة. عند تسجيل الدخول، أنت توافق على الشروط والأحكام.</p>
+
+    <!-- Google Sign-In Button -->
+    <div id="g_id_onload"
+         data-client_id="YOUR_GOOGLE_CLIENT_ID"
+         data-callback="handleGoogleLogin"
+         data-auto_prompt="false">
+    </div>
+    <div class="g_id_signin"
+         data-type="standard"
+         data-size="large"
+         data-theme="outline"
+         data-text="sign_in_with"
+         data-shape="rectangular"
+         data-logo_alignment="left">
+    </div>
+
+    <div class="terms-box" id="termsBox">
+      <h4>1. قبول الشروط</h4>
+      <p>باستخدامك لهذا الموقع، فإنك توافق على هذه الشروط. إذا لم توافق، لا يجوز لك استخدام الموقع.</p>
+      <h4>2. المنتجات الرقمية</h4>
+      <p>جميع المنتجات المعروضة هي ملفات رقمية تُسلَّم عبر رابط تحميل أو واتساب. لا تُرد المنتجات بعد التسليم إلا إذا كانت تالفة أو غير مطابقة للوصف.</p>
+      <h4>3. الدفع</h4>
+      <p>الدفع يتم عبر تحويل بنكي أو محفظة إلكترونية. لا نتحمل مسؤولية أي تأخير من جانب البنك أو المحفظة.</p>
+      <h4>4. الخصوصية</h4>
+      <p>نجمع اسمك وبريدك الإلكتروني وصورة ملفك الشخصي من Google لتسجيل الدخول فقط. لا نبيع بياناتك لأي طرف ثالث.</p>
+      <h4>5. الحظر</h4>
+      <p>يحق لإدارة الموقع حظر أي مستخدم يخالف الشروط، أو يسيء استخدام الدعم، أو ينشر محتوى غير قانوني. لا يمكن حظر أي أدمن.</p>
+      <h4>6. تعديل الشروط</h4>
+      <p>قد نعدّل هذه الشروط في أي وقت. استمرارك في استخدام الموقع بعد التعديل يعني موافقتك على الشروط الجديدة.</p>
+    </div>
+
+    <label style="display:flex; align-items:center; gap:8px; margin-top:10px;">
+      <input type="checkbox" id="agreeTerms" style="width:auto;">
+      <span style="font-size:.85rem; color:var(--muted);">أوافق على <a href="#" onclick="openTermsModal(); return false;" style="color:var(--accent);">الشروط والأحكام</a></span>
+    </label>
+
+    <p style="font-size:.78rem; color:var(--muted); margin-top:12px;">
+      ملاحظة: تسجيل الدخول يعمل بعد استبدال <code>YOUR_GOOGLE_CLIENT_ID</code> بمعرّف عميل Google الخاص بك.
+    </p>
+  </div>
+</div>
+
+<!-- ========== SUPPORT MODAL ========== -->
+<div class="modal-overlay" id="supportModal">
+  <div class="modal">
+    <button class="close" onclick="closeModal('supportModal')">✕</button>
+    <h2>الدعم الفني</h2>
+    <p>أرسل استفسارك، وسنرد عليك في أقرب وقت. الرسائل تصل إلى إدارة الموقع.</p>
+    <label>الموضوع</label>
+    <input type="text" id="ticketSubject" placeholder="مثال: مشكلة في تحميل المنتج">
+    <label>الرسالة</label>
+    <textarea id="ticketMessage" placeholder="اشرح مشكلتك بالتفصيل..."></textarea>
+    <button class="btn-primary" onclick="submitTicket()">إرسال</button>
+    <p style="font-size:.78rem; color:var(--muted); margin-top:10px;">
+      سيتم حفظ التذكرة في لوحة الإدارة. للإشعار الفوري، يمكن إضافة خدمة مثل Formspree لاحقاً.
+    </p>
+  </div>
+</div>
+
+<!-- ========== TERMS MODAL ========== -->
+<div class="modal-overlay" id="termsModal">
+  <div class="modal">
+    <button class="close" onclick="closeModal('termsModal')">✕</button>
+    <h2>الشروط والأحكام</h2>
+    <div class="terms-box" style="max-height:60vh;">
+      <h4>1. قبول الشروط</h4>
+      <p>باستخدامك لهذا الموقع، فإنك توافق على هذه الشروط. إذا لم توافق، لا يجوز لك استخدام الموقع.</p>
+      <h4>2. المنتجات الرقمية</h4>
+      <p>جميع المنتجات المعروضة هي ملفات رقمية تُسلَّم عبر رابط تحميل أو واتساب. لا تُرد المنتجات بعد التسليم إلا إذا كانت تالفة أو غير مطابقة للوصف.</p>
+      <h4>3. الدفع</h4>
+      <p>الدفع يتم عبر تحويل بنكي أو محفظة إلكترونية. لا نتحمل مسؤولية أي تأخير من جانب البنك أو المحفظة.</p>
+      <h4>4. الخصوصية</h4>
+      <p>نجمع اسمك وبريدك الإلكتروني وصورة ملفك الشخصي من Google لتسجيل الدخول فقط. لا نبيع بياناتك لأي طرف ثالث.</p>
+      <h4>5. الحظر</h4>
+      <p>يحق لإدارة الموقع حظر أي مستخدم يخالف الشروط، أو يسيء استخدام الدعم، أو ينشر محتوى غير قانوني. لا يمكن حظر أي أدمن.</p>
+      <h4>6. تعديل الشروط</h4>
+      <p>قد نعدّل هذه الشروط في أي وقت. استمرارك في استخدام الموقع بعد التعديل يعني موافقتك على الشروط الجديدة.</p>
+      <h4>7. القانون المطبق</h4>
+      <p>تخضع هذه الشروط لقوانين سلطنة عمان.</p>
+    </div>
+    <button class="btn-secondary" onclick="closeModal('termsModal')">إغلاق</button>
+  </div>
+</div>
+
+<!-- ========== ADMIN PANEL ========== -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-header">
+    <h2>لوحة الإدارة</h2>
+    <button class="btn-login" onclick="closeAdminPanel()">إغلاق</button>
+  </div>
+
+  <div class="admin-tabs">
+    <button class="admin-tab active" onclick="switchAdminTab('tickets', this)">التذاكر</button>
+    <button class="admin-tab" onclick="switchAdminTab('users', this)">المستخدمين</button>
+    <button class="admin-tab" onclick="switchAdminTab('products', this)">المنتجات</button>
+  </div>
+
+  <div class="admin-content" id="adminContent">
+    <!-- يُملأ عبر JS -->
+  </div>
+</div>
+
+<!-- ========== TOAST ========== -->
+<div class="toast" id="toast"></div>
+
+<footer>
+  © 2026 متجري الرقمي — جميع الحقوق محفوظة.
+  <br>للتواصل: <a href="https://wa.me/968XXXXXXXX" style="color:var(--accent);">واتساب</a>
+</footer>
+
+<script>
+/* ============================================================
+   البيانات (localStorage) — تجريبي
+   ============================================================ */
+const DB_KEY = 'digital_store_db';
+
+function getDB() {
+  const raw = localStorage.getItem(DB_KEY);
+  if (raw) return JSON.parse(raw);
+  return {
+    users: [],
+    tickets: [],
+    products: [
+      { id: 1, name: 'قالب تخطيط مهام الطالب', desc: 'جدول أسبوعي لتنظيم المراجعة والامتحانات. يعمل على Canva وPDF.', price: 5, emoji: '📅', image: '' },
+      { id: 2, name: 'جدول ميزانية أسرية', desc: 'ملف Excel جاهز لتتبع المصروفات الشهرية. معادلات تلقائية.', price: 7, emoji: '📊', image: '' },
+      { id: 3, name: 'قوالب عرض تقديمي', desc: '5 قوالب PowerPoint/Canva جاهزة للمشاريع المدرسية.', price: 10, emoji: '📝', image: '' },
+      { id: 4, name: 'نظام Notion لتنظيم الدراسة', desc: 'قالب Notion كامل: مهام، ملاحظات، مواعيد، مراجعة.', price: 8, emoji: '🗂️', image: '' }
+    ],
+    currentUser: null
+  };
+}
+
+function saveDB(db) {
+  localStorage.setItem(DB_KEY, JSON.stringify(db));
+}
+
+/* ============================================================
+   الحالة
+   ============================================================ */
+let db = getDB();
+let currentUser = db.currentUser || null;
+
+/* ============================================================
+   تهيئة الصفحة
+   ============================================================ */
+function init() {
+  renderNav();
+  renderProducts();
+  if (currentUser) {
+    // إذا كان المستخدم محظوراً، امسح الجلسة
+    const user = db.users.find(u => u.email === currentUser.email);
+    if (user && user.banned) {
+      currentUser = null;
+      db.currentUser = null;
+      saveDB(db);
+    }
+  }
+}
+
+/* ============================================================
+   شريط التنقل
+   ============================================================ */
+function renderNav() {
+  const nav = document.getElementById('navRight');
+  if (!currentUser) {
+    nav.innerHTML = `<button class="btn-login" onclick="openLoginModal()">تسجيل الدخول</button>`;
+    return;
+  }
+  const isAdmin = currentUser.role === 'admin';
+  nav.innerHTML = `
+    <div class="user-chip">
+      ${currentUser.picture ? `<img src="${currentUser.picture}" alt="">` : ''}
+      <span>${currentUser.name || currentUser.email}</span>
+      ${isAdmin ? '<span class="badge-admin">أدمن</span>' : ''}
+    </div>
+    ${isAdmin ? `<button class="btn-login" onclick="openAdminPanel()">لوحة الإدارة</button>` : ''}
+    <button class="btn-login" onclick="logout()">خروج</button>
+  `;
+}
+
+/* ============================================================
+   المنتجات
+   ============================================================ */
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = db.products.map(p => `
+    <div class="card">
+      <div class="thumb">
+        ${p.image ? `<img src="${p.image}" alt="${p.name}">` : p.emoji || '📦'}
+      </div>
+      <div class="card-body">
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="price">${p.price} <small>ر.ع</small></div>
+        <button class="btn-buy" onclick="requestProduct(${p.id})">اطلب عبر واتساب</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function requestProduct(productId) {
+  if (!currentUser) {
+    openLoginModal();
+    showToast('يرجى تسجيل الدخول أولاً');
+    return;
+  }
+  const user = db.users.find(u => u.email === currentUser.email);
+  if (user && user.banned) {
+    showToast('حسابك محظور. لا يمكنك الطلب.');
+    return;
+  }
+  const product = db.products.find(p => p.id === productId);
+  const msg = encodeURIComponent(`مرحبا، أريد شراء: ${product.name} (${product.price} ر.ع)`);
+  window.open(`https://wa.me/968XXXXXXXX?text=${msg}`, '_blank');
+}
+
+/* ============================================================
+   تسجيل الدخول (Google)
+   ============================================================ */
+function openLoginModal() {
+  document.getElementById('loginModal').classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+function openTermsModal() {
+  document.getElementById('termsModal').classList.add('open');
+}
+
+// Callback من Google
+function handleGoogleLogin(response) {
+  const agree = document.getElementById('agreeTerms').checked;
+  if (!agree) {
+    showToast('يجب الموافقة على الشروط أولاً');
+    return;
+  }
+  // فك JWT
+  const payload = decodeJWT(response.credential);
+  const email = payload.email;
+  const name = payload.name;
+  const picture = payload.picture;
+
+  // تحقق من الحظر
+  let user = db.users.find(u => u.email === email);
+  if (user && user.banned) {
+    showToast('حسابك محظور. تواصل مع الإدارة.');
+    closeModal('loginModal');
+    return;
+  }
+
+  // إنشاء أو تحديث
+  if (!user) {
+    user = {
+      email: email,
+      name: name,
+      picture: picture,
+      role: email === 'almrzwqyalharth35@gmail.com' ? 'admin' : 'user',
+      banned: false,
+      createdAt: new Date().toISOString()
+    };
+    db.users.push(user);
+  } else {
+    user.name = name;
+    user.picture = picture;
+    // تأكد أن الأدمن لا يفقد صلاحيته
+    if (email === 'almrzwqyalharth35@gmail.com') user.role = 'admin';
+  }
+
+  currentUser = user;
+  db.currentUser = user;
+  saveDB(db);
+  closeModal('loginModal');
+  renderNav();
+  showToast(`مرحباً ${name}`);
+}
+
+function decodeJWT(token) {
+  const base64Url = token.split('.')[1];
+  const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+  const jsonPayload = decodeURIComponent(atob(base64).split('').map(c =>
+    '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+  ).join(''));
+  return JSON.parse(jsonPayload);
+}
+
+function logout() {
+  currentUser = null;
+  db.currentUser = null;
+  saveDB(db);
+  renderNav();
+  showToast('تم تسجيل الخروج');
+}
+
+/* ============================================================
+   الدعم (التذاكر)
+   ============================================================ */
+function openSupportModal() {
+  if (!currentUser) {
+    openLoginModal();
+    showToast('سجّل الدخول أولاً لإرسال تذكرة');
+    return;
+  }
+  document.getElementById('supportModal').classList.add('open');
+}
+
+function submitTicket() {
+  const subject = document.getElementById('ticketSubject').value.trim();
+  const message = document.getElementById('ticketMessage').value.trim();
+  if (!subject || !message) {
+    showToast('املأ الموضوع والرسالة');
+    return;
+  }
+  const ticket = {
+    id: Date.now(),
+    from: currentUser.email,
+    fromName: currentUser.name,
+    subject: subject,
+    message: message,
+    status: 'open',
+    createdAt: new Date().toISOString(),
+    replies: []
+  };
+  db.tickets.push(ticket);
+  saveDB(db);
+  closeModal('supportModal');
+  document.getElementById('ticketSubject').value = '';
+  document.getElementById('ticketMessage').value = '';
+  showToast('تم إرسال التذكرة. سنرد قريباً.');
+}
+
+/* ============================================================
+   لوحة الإدارة
+   ============================================================ */
+function openAdminPanel() {
+  if (!currentUser || currentUser.role !== 'admin') {
+    showToast('غير مصرح');
+    return;
+  }
+  document.getElementById('adminPanel').classList.add('open');
+  switchAdminTab('tickets', document.querySelector('.admin-tab'));
+}
+
+function closeAdminPanel() {
+  document.getElementById('adminPanel').classList.remove('open');
+}
+
+function switchAdminTab(tab, btn) {
+  document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const content = document.getElementById('adminContent');
+  if (tab === 'tickets') renderTickets(content);
+  if (tab === 'users') renderUsers(content);
+  if (tab === 'products') renderProductsAdmin(content);
+}
+
+/* --- التذاكر --- */
+function renderTickets(container) {
+  if (db.tickets.length === 0) {
+    container.innerHTML = '<div class="admin-card"><p>لا توجد تذاكر.</p></div>';
+    return;
+  }
+  container.innerHTML = db.tickets.slice().reverse().map(t => `
+    <div class="admin-card">
+      <h3>${t.subject} <span class="ticket-status ${t.status === 'open' ? 'status-open' : 'status-closed'}">${t.status === 'open' ? 'مفتوحة' : 'مغلقة'}</span></h3>
+      <div class="meta">من: ${t.fromName} (${t.from}) — ${new Date(t.createdAt).toLocaleString('ar-OM')}</div>
+      <p style="margin-top:8px;">${t.message}</p>
+      ${t.replies.map(r => `<div style="background:var(--bg); padding:8px; border-radius:8px; margin-top:8px; font-size:.85rem;"><b>رد:</b> ${r}</div>`).join('')}
+      <div class="admin-actions">
+        <button class="success" onclick="replyTicket(${t.id})">رد</button>
+        <button onclick="toggleTicketStatus(${t.id})">${t.status === 'open' ? 'إغلاق' : 'فتح'}</button>
+        <button class="danger" onclick="deleteTicket(${t.id})">حذف</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function replyTicket(id) {
+  const reply = prompt('اكتب الرد:');
+  if (!reply) return;
+  const t = db.tickets.find(x => x.id === id);
+  if (t) { t.replies.push(reply); saveDB(db); renderTickets(document.getElementById('adminContent')); showToast('تم الرد'); }
+}
+function toggleTicketStatus(id) {
+  const t = db.tickets.find(x => x.id === id);
+  if (t) { t.status = t.status === 'open' ? 'closed' : 'open'; saveDB(db); renderTickets(document.getElementById('adminContent')); }
+}
+function deleteTicket(id) {
+  if (!confirm('حذف التذكرة؟')) return;
+  db.tickets = db.tickets.filter(x => x.id !== id);
+  saveDB(db); renderTickets(document.getElementById('adminContent'));
+}
+
+/* --- المستخدمين --- */
+function renderUsers(container) {
+  if (db.users.length === 0) {
+    container.innerHTML = '<div class="admin-card"><p>لا يوجد مستخدمون بعد.</p></div>';
+    return;
+  }
+  container.innerHTML = db.users.map(u => `
+    <div class="admin-card">
+      <h3>${u.name} ${u.role === 'admin' ? '<span class="badge-admin">أدمن</span>' : ''} ${u.banned ? '<span style="color:var(--danger); font-size:.8rem;">محظور</span>' : ''}</h3>
+      <div class="meta">${u.email} — انضم: ${new Date(u.createdAt).toLocaleDateString('ar-OM')}</div>
+      <div class="admin-actions">
+        ${u.email !== 'almrzwqyalharth35@gmail.com' ? `
+          ${u.role !== 'admin' ? `<button class="success" onclick="makeAdmin('${u.email}')">ترقية لأدمن</button>` : `<button onclick="demoteAdmin('${u.email}')">إلغاء الأدمن</button>`}
+          ${u.banned
+            ? `<button class="success" onclick="unbanUser('${u.email}')">فك الحظر</button>`
+            : `<button class="danger" onclick="banUser('${u.email}')">حظر</button>`}
+        ` : `<span style="font-size:.8rem; color:var(--muted);">المالك — لا يمكن حظره أو تغيير صلاحيته</span>`}
+      </div>
+    </div>
+  `).join('');
+}
+
+function makeAdmin(email) {
+  const u = db.users.find(x => x.email === email);
+  if (u) { u.role = 'admin'; saveDB(db); renderUsers(document.getElementById('adminContent')); showToast('تمت الترقية'); }
+}
+function demoteAdmin(email) {
+  if (email === 'almrzwqyalharth35@gmail.com') { showToast('لا يمكن إلغاء أدمن المالك'); return; }
+  const u = db.users.find(x => x.email === email);
+  if (u) { u.role = 'user'; saveDB(db); renderUsers(document.getElementById('adminContent')); }
+}
+function banUser(email) {
+  if (email === 'almrzwqyalharth35@gmail.com') { showToast('لا يمكن حظر المالك'); return; }
+  const u = db.users.find(x => x.email === email);
+  if (u) { u.banned = true; saveDB(db); renderUsers(document.getElementById('adminContent')); showToast('تم الحظر'); }
+}
+function unbanUser(email) {
+  const u = db.users.find(x => x.email === email);
+  if (u) { u.banned = false; saveDB(db); renderUsers(document.getElementById('adminContent')); showToast('تم فك الحظر'); }
+}
+
+/* --- المنتجات (إدارة) --- */
+function renderProductsAdmin(container) {
+  container.innerHTML = db.products.map(p => `
+    <div class="admin-card">
+      <h3>${p.emoji || '📦'} ${p.name}</h3>
+      <div class="meta">${p.desc}</div>
+      <div class="meta">السعر: ${p.price} ر.ع</div>
+      <div class="admin-actions">
+        <button onclick="editProduct(${p.id})">تعديل</button>
+        <button class="danger" onclick="deleteProduct(${p.id})">حذف</button>
+      </div>
+    </div>
+  `).join('') + `
+    <div class="admin-card">
+      <h3>إضافة منتج</h3>
+      <input type="text" id="newProdName" placeholder="الاسم" style="width:100%; margin:6px 0; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:8px; color:var(--text);">
+      <input type="text" id="newProdDesc" placeholder="الوصف" style="width:100%; margin:6px 0; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:8px; color:var(--text);">
+      <input type="number" id="newProdPrice" placeholder="السعر" style="width:100%; margin:6px 0; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:8px; color:var(--text);">
+      <button class="success" onclick="addProduct()" style="margin-top:6px; padding:8px 16px; border-radius:8px; border:1px solid var(--accent); color:var(--accent); background:transparent;">إضافة</button>
+    </div>
+  `;
+}
+function addProduct() {
+  const name = document.getElementById('newProdName').value.trim();
+  const desc = document.getElementById('newProdDesc').value.trim();
+  const price = parseFloat(document.getElementById('newProdPrice').value);
+  if (!name || !desc || !price) { showToast('املأ الحقول'); return; }
+  db.products.push({ id: Date.now(), name, desc, price, emoji: '📦', image: '' });
+  saveDB(db); renderProductsAdmin(document.getElementById('adminContent')); renderProducts();
+  showToast('تمت الإضافة');
+}
+function editProduct(id) {
+  const p = db.products.find(x => x.id === id);
+  if (!p) return;
+  const newName = prompt('الاسم:', p.name);
+  if (newName === null) return;
+  const newDesc = prompt('الوصف:', p.desc);
+  if (newDesc === null) return;
+  const newPrice = parseFloat(prompt('السعر:', p.price));
+  if (isNaN(newPrice)) return;
+  p.name = newName; p.desc = newDesc; p.price = newPrice;
+  saveDB(db); renderProductsAdmin(document.getElementById('adminContent')); renderProducts();
+}
+function deleteProduct(id) {
+  if (!confirm('حذف المنتج؟')) return;
+  db.products = db.products.filter(x => x.id !== id);
+  saveDB(db); renderProductsAdmin(document.getElementById('adminContent')); renderProducts();
+}
+
+/* ============================================================
+   Toast
+   ============================================================ */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+/* ============================================================
+   بدء
+   ============================================================ */
+init();
+</script>
+
+</body>
+</html>
